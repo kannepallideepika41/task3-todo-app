@@ -112,3 +112,13 @@ button:hover{
 input:focus{
     outline:none;
 }
+.filters{
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+    gap:10px;
+}
+
+.filters button{
+    flex:1;
+}

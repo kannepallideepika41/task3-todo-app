@@ -120,3 +120,50 @@ document.getElementById("taskInput")
         addTask();
     }
 });
+function showAll(){
+
+    let tasks = document.querySelectorAll("#taskList li");
+
+    tasks.forEach(task => {
+
+        task.style.display = "flex";
+    });
+}
+
+function showCompleted(){
+
+    let tasks = document.querySelectorAll("#taskList li");
+
+    tasks.forEach(task => {
+
+        if(task.querySelector("span")
+        .classList.contains("completed")){
+
+            task.style.display = "flex";
+        }
+
+        else{
+
+            task.style.display = "none";
+        }
+    });
+}
+
+function showPending(){
+
+    let tasks = document.querySelectorAll("#taskList li");
+
+    tasks.forEach(task => {
+
+        if(!task.querySelector("span")
+        .classList.contains("completed")){
+
+            task.style.display = "flex";
+        }
+
+        else{
+
+            task.style.display = "none";
+        }
+    });
+}
