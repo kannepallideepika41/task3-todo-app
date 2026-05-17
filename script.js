@@ -29,16 +29,27 @@ function createTask(task){
 
     let li = document.createElement("li");
 
-    li.innerHTML = `
+    let currentDate = new Date().toLocaleString();
+
+li.innerHTML = `
+    <div>
+
         <span onclick="completeTask(this)">
             ${task}
         </span>
 
-        <button onclick="deleteTask(this)">
-            Delete
-        </button>
-    `;
+        <br>
 
+        <small>
+            ${currentDate}
+        </small>
+
+    </div>
+
+    <button onclick="deleteTask(this)">
+        Delete
+    </button>
+`;
     taskList.appendChild(li);
     updateTaskCount();
 }
@@ -101,3 +112,11 @@ function clearTasks(){
 
     updateTaskCount();
 }
+document.getElementById("taskInput")
+.addEventListener("keypress",function(event){
+
+    if(event.key === "Enter"){
+
+        addTask();
+    }
+});
