@@ -40,6 +40,7 @@ function createTask(task){
     `;
 
     taskList.appendChild(li);
+    updateTaskCount();
 }
 
 function deleteTask(button){
@@ -49,6 +50,7 @@ function deleteTask(button){
     removeTask(taskText);
 
     button.parentElement.remove();
+    updateTaskCount();
 }
 
 function completeTask(task){
@@ -82,4 +84,20 @@ function removeTask(task){
     tasks = tasks.filter(t => t !== task);
 
     localStorage.setItem("tasks",JSON.stringify(tasks));
+}
+function updateTaskCount(){
+
+    let total = document.querySelectorAll("#taskList li").length;
+
+    document.getElementById("taskCount").innerHTML =
+    `Total Tasks: ${total}`;
+}
+
+function clearTasks(){
+
+    localStorage.removeItem("tasks");
+
+    taskList.innerHTML = "";
+
+    updateTaskCount();
 }
