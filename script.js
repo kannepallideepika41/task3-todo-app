@@ -1,3 +1,10 @@
+let taskList = document.getElementById("taskList");
+
+window.onload = function(){
+
+    loadTasks();
+};
+
 function addTask(){
 
     let taskInput = document.getElementById("taskInput");
@@ -11,19 +18,68 @@ function addTask(){
         return;
     }
 
-    let li = document.createElement("li");
+    createTask(task);
 
-    li.innerHTML = `
-        ${task}
-        <button onclick="deleteTask(this)">Delete</button>
-    `;
-
-    document.getElementById("taskList").appendChild(li);
+    saveTask(task);
 
     taskInput.value = "";
 }
 
+function createTask(task){
+
+    let li = document.createElement("li");
+
+    li.innerHTML = `
+        <span onclick="completeTask(this)">
+            ${task}
+        </span>
+
+        <button onclick="deleteTask(this)">
+            Delete
+        </button>
+    `;
+
+    taskList.appendChild(li);
+}
+
 function deleteTask(button){
 
+    let taskText = button.parentElement.innerText.replace("Delete","").trim();
+
+    removeTask(taskText);
+
     button.parentElement.remove();
+}
+
+function completeTask(task){
+
+    task.classList.toggle("completed");
+}
+
+function saveTask(task){
+
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    tasks.push(task);
+
+    localStorage.setItem("tasks",JSON.stringify(tasks));
+}
+
+function loadTasks(){
+
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    tasks.forEach(task => {
+
+        createTask(task);
+    });
+}
+
+function removeTask(task){
+
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    tasks = tasks.filter(t => t !== task);
+
+    localStorage.setItem("tasks",JSON.stringify(tasks));
 }
